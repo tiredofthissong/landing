@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found</title>
+<meta name="description" content="This page isn't here. Head back to the home page.">
+<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#201913" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23201913'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%23FAF7F2'/%3E%3Cpath d='M32 9V14M32 50V55M9 32H14M50 32H55' stroke='%23201913' stroke-width='3'/%3E%3Cpath d='M48 16L27 27L32 32Z' fill='%23C2703D'/%3E%3Cpath d='M48 16L32 32L37 37Z' fill='%239A5A2E'/%3E%3Cpath d='M16 48L27 27L32 32Z' fill='%2344403C'/%3E%3Cpath d='M16 48L32 32L37 37Z' fill='%23201913'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23FAF7F2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  Ben Breaux brand component: the page-not-found page, one for every domain.
+  v7, 2026-12-04. Spec: design/brands/ben-breaux/BRAND.md (claude-personal).
+  Colours and faces mirror brands/ben-breaux/tokens.css; scale, spacing and motion
+  come from design/tokens/tokens.css. They are inlined here on purpose, so the page
+  works as one self-contained file on any host (GitHub Pages, homebase, Workers).
+  If a brand token changes, change it here too.
+  Story: the visitor's course runs into a dark hole burned in the map (the missing
+  page). The compass is the brand mark beside the name. Plays once, no loops.
+  Reduced motion: the finished scene, still.
+-->
+<style>
+  :root {
+    color-scheme: light;
+
+    /* type: tokens.css scale; faces from benbreaux.com */
+    --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Inter", ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.25rem;
+    --text-3xl: 2.441rem;
+    --leading-tight: 1.05;
+    --leading-normal: 1.5;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+
+    /* space: tokens.css 4px scale */
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+
+    /* radius: pill only, as benbreaux.com's buttons */
+    --radius-pill: 999px;
+
+    /* motion: tokens.css */
+    --duration-normal: 200ms;
+    --duration-slow: 300ms;
+    --ease-out: cubic-bezier(0.2, 0, 0, 1);
+    --press-scale: 0.97;
+    --hit-min: 44px;
+
+    /* colour, light: benbreaux.com paper, ink and terracotta */
+    --color-bg: #FAF7F2;
+    --color-surface: #FFFFFF;
+    --color-fg: #1B1917;
+    --color-muted: #44403C;
+    --color-accent: #C2703D;
+    --color-char: #4A3526;
+    --color-btn: #1B1917;
+    --color-btn-fg: #FFFFFF;
+    --color-btn-hover: #000000;
+    --color-focus: #C2703D;
+
+    /* the compass mark: fixed in both themes, same as the tab icon */
+    --color-compass-ring: #201913;
+    --color-compass-face: #FAF7F2;
+    --color-compass-north: #C2703D;
+    --color-compass-north-shade: #9A5A2E;
+    --color-compass-south-lit: #44403C;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --color-bg: #201913;
+      --color-surface: #2A2119;
+      --color-fg: #F5EFE6;
+      --color-muted: #A89E90;
+      --color-accent: #E8A87C;
+      --color-char: #0E0A07;
+      --color-btn: #F5EFE6;
+      --color-btn-fg: #201913;
+      --color-btn-hover: #FFFFFF;
+      --color-focus: #E8A87C;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-bg: #201913;
+    --color-surface: #2A2119;
+    --color-fg: #F5EFE6;
+    --color-muted: #A89E90;
+    --color-accent: #E8A87C;
+    --color-char: #0E0A07;
+    --color-btn: #F5EFE6;
+    --color-btn-fg: #201913;
+    --color-btn-hover: #FFFFFF;
+    --color-focus: #E8A87C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; min-width: 0; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font: 400 var(--text-base) / var(--leading-normal) var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    padding-block: var(--space-5);
+    padding-left: max(var(--space-4), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--space-4), env(safe-area-inset-right, 0px));
+  }
+
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+  /* name and mark, linking home */
+  .brand {
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--hit-min);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-pill);
+    color: var(--color-fg);
+    text-decoration: none;
+    font: var(--weight-semibold) var(--text-lg) / 1 var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  .brand svg { width: 2.25rem; height: 2.25rem; flex: none; }
+
+  .ring { fill: var(--color-compass-ring); }
+  .face { fill: var(--color-compass-face); }
+  .ticks { fill: none; stroke: var(--color-compass-ring); stroke-width: 3; }
+  .north { fill: var(--color-compass-north); }
+  .north-shade { fill: var(--color-compass-north-shade); }
+  .south-lit { fill: var(--color-compass-south-lit); }
+  .south { fill: var(--color-compass-ring); }
+  .hub { fill: var(--color-compass-face); }
+
+  main {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-4);
+    padding-block: var(--space-6) var(--space-7);
+  }
+
+  .scene { width: min(22rem, 100%); height: auto; margin-bottom: var(--space-4); color: var(--color-fg); }
+  .scene .paper { fill: var(--color-surface); }
+  .scene .shade { fill: currentColor; opacity: 0.06; }
+  .scene .stroke { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .course { fill: none; stroke: var(--color-accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.1 6.5; }
+  .scene .ghost { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 0.1 6.5; opacity: 0.28; }
+  .scene .goal { opacity: 0.35; }
+  .scene .start { fill: var(--color-accent); }
+  .scene .char { fill: var(--color-char); }
+  .scene .ember { fill: var(--color-accent); }
+  .scene .hole { fill: url(#void); }
+  .scene .glow { fill: var(--color-char); opacity: 0.35; }
+  .scene .ember-rim { fill: none; stroke: var(--color-accent); stroke-width: 0.8; stroke-linejoin: round; }
+  .reveal, .burn, .burn-through { transform-box: fill-box; }
+  .reveal { transform-origin: left center; }
+  .burn, .burn-through { transform-origin: center; }
+
+  h1 {
+    font: var(--weight-bold) var(--text-3xl) / var(--leading-tight) var(--font-display);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 26rem;
+    color: var(--color-muted);
+    font-size: var(--text-lg);
+    line-height: var(--leading-normal);
+    text-wrap: pretty;
+  }
+
+  .home {
+    margin-top: var(--space-4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--hit-min);
+    padding: 0 var(--space-6);
+    border-radius: var(--radius-pill);
+    background: var(--color-btn);
+    color: var(--color-btn-fg);
+    font: var(--weight-semibold) var(--text-base) / 1 var(--font-body);
+    text-decoration: none;
+  }
+  @media (hover: hover) {
+    .home:hover { background: var(--color-btn-hover); }
+  }
+  .home:active { transform: scale(var(--press-scale)); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .home { transition: transform var(--duration-normal) var(--ease-out), background-color var(--duration-normal) var(--ease-out); }
+
+    /* 1. the course draws itself toward the middle of the map */
+    .reveal { animation: draw 700ms var(--ease-out) 200ms both; }
+    @keyframes draw {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+
+    /* 2. where it was heading, the map burns through */
+    .burn { animation: appear var(--duration-slow) var(--ease-out) 800ms both; }
+    .burn-through { animation: appear var(--duration-slow) var(--ease-out) 950ms both; }
+
+    @keyframes appear {
+      from { opacity: 0; transform: scale(0.9); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+  }
+
+</style>
+</head>
+<body>
+  <a class="brand" href="/" aria-label="Ben Breaux, home">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <circle class="ring" cx="32" cy="32" r="29"/>
+      <circle class="face" cx="32" cy="32" r="23"/>
+      <path class="ticks" d="M32 9V14M32 50V55M9 32H14M50 32H55"/>
+      <path class="north" d="M48 16L27 27L32 32Z"/>
+      <path class="north-shade" d="M48 16L32 32L37 37Z"/>
+      <path class="south-lit" d="M16 48L27 27L32 32Z"/>
+      <path class="south" d="M16 48L32 32L37 37Z"/>
+      <circle class="hub" cx="32" cy="32" r="4"/>
+    </svg>
+    <span>Ben Breaux</span>
+  </a>
+
+  <main>
+    <svg class="scene" viewBox="0 0 160 124" role="img" aria-label="A folded map. The dotted course ends at a dark hole burned through it.">
+      <defs>
+        <radialGradient id="void" cx="50%" cy="45%" r="60%">
+          <stop offset="0" stop-color="#000000"/>
+          <stop offset="0.6" stop-color="#050302"/>
+          <stop offset="1" stop-color="#2B1408"/>
+        </radialGradient>
+        <clipPath id="course-clip">
+          <rect class="reveal" x="16" y="40" width="68" height="60"/>
+        </clipPath>
+      </defs>
+      <!-- folded paper map: three panels -->
+      <path class="paper" d="M10 24 L56 14 L104 24 L150 14 L150 100 L104 110 L56 100 L10 110 Z"/>
+      <path class="shade" d="M56 14 L104 24 L104 110 L56 100 Z"/>
+      <path class="stroke" d="M10 24 L56 14 L104 24 L150 14 L150 100 L104 110 L56 100 L10 110 Z" stroke-width="3.5"/>
+      <path class="stroke" d="M56 14 V100 M104 24 V110" stroke-width="2" opacity="0.5"/>
+      <!-- where the course was meant to go: faint, past the hole, to the X -->
+      <path class="ghost" d="M84 60 C96 54 100 80 114 70 S126 44 132 42"/>
+      <path class="stroke goal" d="M128 31 l9 9 M137 31 l-9 9" stroke-width="3"/>
+      <!-- the course taken, from home -->
+      <circle class="start" cx="24" cy="88" r="4"/>
+      <path class="course" clip-path="url(#course-clip)" d="M24 88 C36 70 44 96 54 80 S66 60 80 62"/>
+      <!-- the hole, where the page should have been: a dark void with a smouldering rim -->
+      <g transform="translate(80 62)">
+        <g class="burn">
+          <path class="glow" transform="scale(1.12)" d="M17.8 0 L15.6 5.7 L15.3 12.9 L8 13.9 L3.3 19 L-3.1 17.8 L-8 13.8 L-14.6 12.2 L-14.9 5.4 L-18.5 0 L-15.1 -5.5 L-12.4 -10.4 L-9.2 -16 L-3.7 -20.9 L2.9 -16.2 L8.6 -14.8 L15.2 -12.8 L20.7 -7.5 Z"/>
+          <path class="char" d="M17.8 0 L15.6 5.7 L15.3 12.9 L8 13.9 L3.3 19 L-3.1 17.8 L-8 13.8 L-14.6 12.2 L-14.9 5.4 L-18.5 0 L-15.1 -5.5 L-12.4 -10.4 L-9.2 -16 L-3.7 -20.9 L2.9 -16.2 L8.6 -14.8 L15.2 -12.8 L20.7 -7.5 Z"/>
+          <path class="ember" d="M15.9 0 L14 5.1 L13.9 11.7 L6.5 11.2 L3 17.2 L-2.5 14.1 L-6.8 11.7 L-10.2 8.6 L-13.6 4.9 L-17.3 0 L-12.9 -4.7 L-12.2 -10.3 L-8.1 -14.1 L-2.6 -14.6 L2.7 -15.5 L6.5 -11.3 L10 -8.4 L13 -4.7 Z"/>
+        </g>
+        <g class="burn-through">
+          <path class="hole" d="M13.8 0 L11.9 4.3 L9.3 7.8 L6.7 11.6 L2.2 12.6 L-2.1 11.9 L-7.2 12.5 L-10.7 9 L-11.1 4 L-13.3 0 L-12.3 -4.5 L-11.3 -9.5 L-7 -12.2 L-2.1 -11.8 L2.6 -15 L5.6 -9.7 L9.7 -8.1 L13.3 -4.9 Z"/>
+          <path class="ember-rim" d="M13.8 0 L11.9 4.3 L9.3 7.8 L6.7 11.6 L2.2 12.6 L-2.1 11.9 L-7.2 12.5 L-10.7 9 L-11.1 4 L-13.3 0 L-12.3 -4.5 L-11.3 -9.5 L-7 -12.2 L-2.1 -11.8 L2.6 -15 L5.6 -9.7 L9.7 -8.1 L13.3 -4.9 Z"/>
+        </g>
+      </g>
+    </svg>
+
+    <h1>Page not found</h1>
+    <p>I'm usually good at finding the way, but this page isn't on the map.</p>
+    <a class="home" href="/">Go back home</a>
+  </main>
+</body>
+</html>
