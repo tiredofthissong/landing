@@ -27,10 +27,15 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <meta name="theme-color" content="#FAF7F2">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E7E0D4'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' font-style='italic' fill='%23C2703D' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#201913" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <!-- Brand mark: the compass (claude-personal/design/brands/ben-breaux). -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <script>document.documentElement.classList.add('js')</script>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@1,14..72,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         /* ============ DESIGN TOKENS ============ */
         :root {
@@ -38,8 +43,8 @@
             --paper-warm: #F3EEE5;
             --ink: #1B1917;
             --ink-soft: #44403C;
-            --muted: #78716C;
-            --faint: #A8A29E;
+            --muted: #44403C;
+            --faint: #57534E;
             --accent: #C2703D;
             --accent-deep: #9A5A2E;
             --accent-glow: #E8A87C;
@@ -56,12 +61,25 @@
             --error: #c62828;
             --error-bg: #ffebee;
             --error-line: #ef9a9a;
-            --loading: #d4a89a;
+            --loading: #57534E;
+            --btn: #1B1917;
+            --btn-fg: #FFFFFF;
+            --btn-hover: #000000;
+            --accent-text: #9A5A2E;
+            --nav-bg: rgba(250,247,242,.85);
+            --cases-bg: linear-gradient(180deg, #2C231B 0%, var(--dark) 26%);
 
             --radius-pill: 999px;
-            --radius-lg: 24px;
-            --radius-md: 18px;
-            --radius-sm: 14px;
+            /* radius: tokens.css steps (16 / 10) plus pill */
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --radius-sm: 10px;
+
+            /* motion: tokens.css */
+            --duration-fast: 150ms;
+            --duration-normal: 200ms;
+            --duration-slow: 300ms;
+            --ease-out: cubic-bezier(0.2, 0, 0, 1);
 
             --shadow-sm: 0 1px 2px rgba(27,25,23,.05);
             --shadow-md: 0 10px 34px rgba(27,25,23,.09);
@@ -69,7 +87,34 @@
 
             --font-display: 'Space Grotesk', 'Inter', sans-serif;
             --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            --font-serif: 'Fraunces', Georgia, serif;
+            color-scheme: light;
+        }
+        /* Dark: the brand's dark tokens (BRAND.md). Follows the visitor's system setting. */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                color-scheme: dark;
+                --paper: #201913;
+                --paper-warm: #33281F;
+                --ink: #F5EFE6;
+                --ink-soft: #A89E90;
+                --muted: #A89E90;
+                --faint: #A89E90;
+                --accent: #E8A87C;
+                --accent-deep: #E8A87C;
+                --accent-text: #E8A87C;
+                --card: #2A2119;
+                --line: #3B2F23;
+                --btn: #F5EFE6;
+                --btn-fg: #201913;
+                --btn-hover: #FFFFFF;
+                --loading: #A89E90;
+                --success: #81c784; --success-bg: #1d2a1e; --success-line: #2e5a31;
+                --error: #ef9a9a; --error-bg: #2f1a1a; --error-line: #6d2e2e;
+                --nav-bg: rgba(32,25,19,.85);
+                --cases-bg: #16110D;
+                --shadow-sm: 0 1px 2px rgba(0,0,0,.3);
+                --shadow-md: 0 10px 34px rgba(0,0,0,.4);
+            }
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -87,7 +132,7 @@
 
         h1, h2, h3 { font-family: var(--font-display); }
 
-        ::selection { background: var(--accent); color: #fff; }
+        ::selection { background: var(--accent-text); color: var(--paper); }
 
         a:focus-visible, button:focus-visible {
             outline: 2px solid var(--accent);
@@ -98,7 +143,8 @@
             outline-color: var(--accent-glow);
         }
 
-        .serif { font-family: var(--font-serif); font-style: italic; font-weight: 500; letter-spacing: 0; }
+        /* Accent words: same face as the heading, in terracotta. (Was a Fraunces italic.) */
+        .accent-word { color: var(--accent-text); }
 
         /* Scroll progress */
         #progress {
@@ -111,16 +157,18 @@
         .mini-nav {
             position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
             display: flex; gap: 2px; padding: 5px; z-index: 80;
-            background: rgba(250,247,242,.85); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+            background: var(--nav-bg); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
             border: 1px solid var(--line); border-radius: var(--radius-pill);
             box-shadow: var(--shadow-sm);
         }
         .mini-nav a {
             font-size: .82rem; font-weight: 600; color: var(--ink-soft); text-decoration: none;
             padding: 8px 16px; border-radius: var(--radius-pill);
-            transition: background .2s ease, color .2s ease;
+            transition: background-color var(--duration-normal) var(--ease-out), color var(--duration-normal) var(--ease-out);
         }
         .mini-nav a:hover { background: var(--paper-warm); color: var(--ink); }
+        .mini-nav .nav-mark { display: inline-flex; align-items: center; padding: 4px 8px 4px 6px; }
+        .mini-nav .nav-mark svg { width: 28px; height: 28px; display: block; }
         .grain {
             position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .045;
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -135,14 +183,11 @@
             background:
                 radial-gradient(42% 55% at 30% 40%, rgba(194,112,61,.26), transparent 70%),
                 radial-gradient(38% 50% at 72% 30%, rgba(232,168,124,.20), transparent 70%),
-                radial-gradient(45% 60% at 55% 75%, rgba(120,140,160,.14), transparent 70%);
+                radial-gradient(45% 60% at 55% 75%, rgba(154,90,46,.10), transparent 70%);
             filter: blur(32px);
-            animation: drift 14s ease-in-out infinite alternate;
+            animation: glowIn 1.2s var(--ease-out) both;
         }
-        @keyframes drift {
-            from { transform: translate3d(-3%, -2%, 0) scale(1); }
-            to   { transform: translate3d(3%, 3%, 0) scale(1.06); }
-        }
+        @keyframes glowIn { from { opacity: 0; } to { opacity: 1; } }
 
         .profile-photo {
             display: block; width: 200px; height: 200px; border-radius: 50%; object-fit: cover;
@@ -163,18 +208,17 @@
             letter-spacing: -.01em; margin-bottom: 16px; color: var(--ink);
         }
         .path .arrow {
-            color: var(--accent); font-weight: 500;
+            color: var(--accent-text); font-weight: 500;
             transform-origin: left center;
             animation: arrowIn .5s cubic-bezier(.22,.61,.36,1) both,
-                       arrowPulse 3.6s ease-in-out infinite;
+                       none;
         }
         .path > span { display: inline-block; }
         .path > span:nth-child(1) { animation: pathIn .7s cubic-bezier(.22,.61,.36,1) .35s both; }
         .path > span:nth-child(3) { animation: pathIn .7s cubic-bezier(.22,.61,.36,1) .55s both; }
         .path > span:nth-child(5) { animation: pathIn .7s cubic-bezier(.22,.61,.36,1) .75s both; }
-        .path > span:nth-child(2) { animation-delay: .5s, 1.6s; }
-        .path > span:nth-child(4) { animation-delay: .7s, 2.2s; }
-        .path .serif { font-size: 1.08em; }
+        .path > span:nth-child(2) { animation-delay: .5s; }
+        .path > span:nth-child(4) { animation-delay: .7s; }
         @keyframes pathIn {
             from { opacity: 0; transform: translateY(16px); }
             to { opacity: 1; transform: none; }
@@ -183,14 +227,11 @@
             from { opacity: 0; transform: scaleX(0); }
             to { opacity: 1; transform: scaleX(1); }
         }
-        @keyframes arrowPulse {
-            0%, 100% { opacity: .62; text-shadow: none; }
-            50% { opacity: 1; text-shadow: 0 0 14px rgba(194,112,61,.5); }
-        }
-        /* Typewriter stage: one line, three typefaces, human rhythm. */
+        /* Typewriter stage: one line, three voices from the two brand faces. Types each word once, then settles. */
         .type-stage { position: relative; padding: 34px 0; }
         .type-stage .path { margin-bottom: 0; }
-        .path .mono { font-family: "JetBrains Mono", monospace; font-weight: 500; letter-spacing: -.02em; }
+        .path .mono { font-family: var(--font-body); font-weight: 600; letter-spacing: -.02em; }
+        .path .accent-word { color: var(--accent-text); }
         .type-line {
             display: none; margin: 0;
             font-size: clamp(1.35rem, 6vw, 2rem); line-height: 1.3;
@@ -199,8 +240,8 @@
         .type-stage.live .type-line { display: block; }
         .type-stage.live .path { display: none; }
         .type-line.tw-0 { font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: .2em; }
-        .type-line.tw-1 { font-family: "JetBrains Mono", monospace; font-weight: 700; }
-        .type-line.tw-2 { font-family: "Newsreader", Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: .01em; }
+        .type-line.tw-1 { font-family: var(--font-body); font-weight: 600; letter-spacing: -.02em; }
+        .type-line.tw-2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; color: var(--accent-text); }
         .caret {
             display: inline-block; width: 3px; height: 1em; margin-left: 3px;
             background: var(--accent); vertical-align: -0.14em; border-radius: 2px;
@@ -219,20 +260,20 @@
             display: inline-flex; align-items: center; gap: 10px;
             padding: 15px 30px; text-decoration: none; border-radius: var(--radius-pill);
             font-size: 1rem; font-weight: 600; cursor: pointer;
-            transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+            transition: transform var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out), background-color var(--duration-normal) var(--ease-out);
             will-change: transform;
         }
-        .btn-linkedin { background: #0077B5; color: #fff; box-shadow: 0 4px 14px rgba(0,119,181,.22); }
-        .btn-linkedin:hover { background: #006097; box-shadow: 0 8px 24px rgba(0,119,181,.32); }
+        .btn-linkedin { background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+        .btn-linkedin:hover { border-color: var(--ink-soft); box-shadow: var(--shadow-md); }
         .btn-linkedin .btn-icon {
             display: inline-flex; align-items: center; justify-content: center;
-            background: #fff; color: #0077B5; font-weight: 700;
+            background: var(--ink); color: var(--paper); font-weight: 700;
             width: 22px; height: 22px; border-radius: 6px; font-size: .85rem; line-height: 1;
         }
-        .btn-email { background: var(--ink); color: #fff; box-shadow: 0 4px 14px rgba(27,25,23,.18); }
+        .btn-email { background: var(--btn); color: var(--btn-fg); box-shadow: 0 4px 14px rgba(27,25,23,.18); }
         #emailBtn { display: none; }
         #emailBtn.ready { display: inline-flex; }
-        .btn-email:hover { background: #000; box-shadow: 0 8px 24px rgba(27,25,23,.30); }
+        .btn-email:hover { background: var(--btn-hover); box-shadow: 0 8px 24px rgba(27,25,23,.30); }
         .btn-email .btn-icon { font-size: 1.1rem; line-height: 1; }
 
 
@@ -261,7 +302,7 @@
         .approach {
             background: var(--paper-warm); border: 1px solid var(--line);
             border-radius: var(--radius-md); padding: 26px 24px;
-            transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+            transition: transform var(--duration-slow) var(--ease-out), border-color var(--duration-slow) var(--ease-out), box-shadow var(--duration-slow) var(--ease-out);
         }
         .approach:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-md); }
         .approach h3 { font-size: 1.12rem; font-weight: 600; letter-spacing: -.01em; margin-bottom: 8px; }
@@ -269,14 +310,14 @@
         .approach a {
             display: inline-block; margin-top: 12px; font-size: .88rem; font-weight: 600;
             color: var(--accent-deep); text-decoration: none;
-            transition: transform .2s ease;
+            transition: transform var(--duration-normal) var(--ease-out);
         }
         .approach a:hover { text-decoration: underline; transform: translateX(3px); }
 
         /* ============ CASES (dark, proof) ============ */
         section.card.cases {
-            background: linear-gradient(180deg, #2C231B 0%, var(--dark) 26%);
-            color: var(--dark-ink); border: none;
+            background: var(--cases-bg);
+            color: var(--dark-ink); border: 1px solid var(--dark-line);
             position: relative; overflow: hidden; box-shadow: var(--shadow-lg);
         }
         section.card.cases::before {
@@ -291,7 +332,7 @@
             position: relative; overflow: hidden;
             background: var(--dark-card); border: 1px solid var(--dark-line);
             border-radius: var(--radius-md); padding: 28px 26px;
-            transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+            transition: transform var(--duration-slow) var(--ease-out), border-color var(--duration-slow) var(--ease-out), box-shadow var(--duration-slow) var(--ease-out);
         }
         .case:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 14px 32px rgba(0,0,0,.4); }
         .case-meta {
@@ -346,14 +387,15 @@
             width: 100%; padding: 20px 18px 8px; font-size: 1rem;
             border: 1.5px solid var(--line); border-radius: var(--radius-sm);
             background: var(--paper); font-family: inherit; color: var(--ink);
-            transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+            transition: border-color var(--duration-normal) var(--ease-out), background-color var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out);
         }
         .field textarea { min-height: 130px; resize: vertical; }
         .field label {
             position: absolute; left: 18px; top: 16px; font-size: 1rem; color: var(--faint);
-            pointer-events: none; transition: all .18s ease;
+            pointer-events: none; transform-origin: left top;
+            transition: top var(--duration-normal) var(--ease-out), font-size var(--duration-normal) var(--ease-out), color var(--duration-normal) var(--ease-out);
         }
-        .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(194,112,61,.12); }
+        .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); background: var(--card); box-shadow: 0 0 0 3px rgba(194,112,61,.12); }
         .field input:focus + label, .field input:not(:placeholder-shown) + label,
         .field textarea:focus + label, .field textarea:not(:placeholder-shown) + label {
             top: 7px; font-size: .72rem; font-weight: 600; letter-spacing: .06em;
@@ -361,14 +403,15 @@
         }
 
         .btn-submit {
-            width: 100%; padding: 16px; background: var(--accent); color: #fff;
+            width: 100%; padding: 16px; background: var(--btn); color: var(--btn-fg);
             border: none; border-radius: var(--radius-pill); font-size: 1rem; font-weight: 600;
-            cursor: pointer; transition: all .3s ease; margin-top: 8px;
+            cursor: pointer; margin-top: 8px;
+            transition: background-color var(--duration-normal) var(--ease-out), transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out);
             font-family: var(--font-display); letter-spacing: .02em;
         }
-        .btn-submit:hover { background: var(--accent-deep); transform: translateY(-1px); box-shadow: 0 8px 22px rgba(194,112,61,.35); }
-        .btn-submit:active { transform: translateY(0); }
-        .btn-submit.loading { background: var(--loading); cursor: not-allowed; transform: none; }
+        .btn-submit:hover { background: var(--btn-hover); box-shadow: var(--shadow-md); }
+        .btn-submit:active { transform: scale(.97); }
+        .btn-submit.loading { background: var(--loading); color: var(--paper); cursor: not-allowed; transform: none; }
 
         .form-status { margin-top: 20px; padding: 16px; border-radius: var(--radius-sm); text-align: center; font-size: .95rem; display: none; align-items: center; justify-content: center; gap: 10px; }
         .form-status.show { display: flex; }
@@ -380,11 +423,14 @@
         @keyframes draw { to { stroke-dashoffset: 0; } }
 
         .footer { text-align: center; padding: 30px 0 10px; margin-top: 8px; border-top: 1px solid var(--line); }
-        .footer-text { font-size: .85rem; color: var(--faint); }
+        .footer-text { font-size: .85rem; color: var(--muted); }
+        .footer-brand { display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 10px;
+            color: var(--ink); text-decoration: none; font: 600 1rem/1 var(--font-display); letter-spacing: -0.01em; }
+        .footer-brand svg { width: 28px; height: 28px; }
 
         /* Scroll reveal (JS-gated: no-JS readers see everything statically) */
-        html.js .reveal { opacity: 0; transform: translateY(48px) scale(.985); filter: blur(10px); transition: opacity .9s ease, transform 1.05s cubic-bezier(.16,1,.3,1), filter .9s ease; }
-        html.js .reveal.in { opacity: 1; transform: none; filter: blur(0); }
+        html.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
+        html.js .reveal.in { opacity: 1; transform: none; }
         html.js .reveal[data-delay="1"] { transition-delay: .1s; }
         html.js .reveal[data-delay="2"] { transition-delay: .2s; }
         html.js .reveal[data-delay="3"] { transition-delay: .3s; }
@@ -416,8 +462,9 @@
 
         @media (prefers-reduced-motion: reduce) {
             .aurora { animation: none; }
-            html.js .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+            html.js .reveal { opacity: 1; transform: none; transition: none; }
             .path > span, .path .arrow { animation: none; }
+            .approach:hover, .case:hover, .approach a:hover { transform: none; }
             html { scroll-behavior: auto; }
         }
     </style>
@@ -428,23 +475,24 @@
     <div id="progress"></div>
     <div class="grain"></div>
     <nav class="mini-nav" aria-label="Sections">
+        <a href="#top" class="nav-mark" aria-label="Ben Breaux, back to top"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#201913"/><circle cx="32" cy="32" r="23" fill="#FAF7F2"/><path d="M32 9V14M32 50V55M9 32H14M50 32H55" stroke="#201913" stroke-width="3"/><path d="M48 16L27 27L32 32Z" fill="#C2703D"/><path d="M48 16L32 32L37 37Z" fill="#9A5A2E"/><path d="M16 48L27 27L32 32Z" fill="#44403C"/><path d="M16 48L32 32L37 37Z" fill="#201913"/><circle cx="32" cy="32" r="4" fill="#FAF7F2"/></svg></a>
         <a href="#work">Work</a>
         <a href="#background">Background</a>
         <a href="#contact">Contact</a>
     </nav>
 
     <div class="container">
-        <header class="hero">
+        <header class="hero" id="top">
             <div class="aurora"></div>
             <img src="headshot.jpg" alt="Ben Breaux" class="profile-photo" loading="eager">
             <h1 class="reveal">Ben Breaux</h1>
             <div class="type-stage" id="typeStage" role="img" aria-label="Implementation, then Automation, then Adoption">
                 <p class="path">
-                    <span>Implementation</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="mono">Automation</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="serif">Adoption</span>
+                    <span>Implementation</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="mono">Automation</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="accent-word">Adoption</span>
                 </p>
                 <p class="type-line tw-0" id="typeLine" aria-hidden="true"><span id="typeText"></span><span class="caret blink" id="caret"></span></p>
             </div>
-            <p class="descriptor reveal" data-delay="2">I work the part of the deal that comes after the signature &mdash; implementation, adoption data, and applied AI &mdash; so teams actually use the <span class="serif">systems they buy.</span></p>
+            <p class="descriptor reveal" data-delay="2">I work the part of the deal that comes after the signature &mdash; implementation, adoption data, and applied AI &mdash; so teams actually use the <span class="accent-word">systems they buy.</span></p>
             <div class="btn-group reveal" data-delay="3">
                 <a href="https://www.linkedin.com/in/ben-breaux-361463b0/" class="btn-linkedin magnetic" target="_blank" rel="noopener">
                     <span class="btn-icon">in</span>
@@ -460,7 +508,7 @@
 
         <section class="card reveal" id="approach">
             <div class="eyebrow">Approach</div>
-            <h2>How I <span class="serif">actually</span> do it.</h2>
+            <h2>How I <span class="accent-word">actually</span> do it.</h2>
             <div class="approach-grid">
                 <div class="approach">
                     <h3>Rollouts that finish.</h3>
@@ -482,7 +530,7 @@
 
         <section class="card cases reveal" id="work">
             <div class="eyebrow">Case study</div>
-            <h2>With <span class="serif">receipts.</span></h2>
+            <h2>With <span class="accent-word">receipts.</span></h2>
             <div class="case-grid">
                 <div class="case">
                     <div class="case-meta">Docebo &middot; 2022</div>
@@ -498,7 +546,7 @@
 
         <section class="card reveal" id="background">
             <div class="eyebrow">Background</div>
-            <h2>The short <span class="serif">history.</span></h2>
+            <h2>The short <span class="accent-word">history.</span></h2>
             <div class="era">
                 <div class="era-name">The classroom years</div>
                 <div class="era-orgs">B.S. Education &middot; Teaching</div>
@@ -518,7 +566,7 @@
 
         <section class="card reveal" id="principles">
             <div class="eyebrow">Principles</div>
-            <h2>What I <span class="serif">believe.</span></h2>
+            <h2>What I <span class="accent-word">believe.</span></h2>
             <div class="principle">
                 <h3>Adoption is the product.</h3>
                 <p>If they don&rsquo;t use it, you didn&rsquo;t ship it. I learned this watching renewals die on unused licenses.</p>
@@ -539,7 +587,7 @@
 
         <section class="card reveal" id="now">
             <div class="eyebrow">Now</div>
-            <h2 id="nowHeading">September <span class="serif">2026.</span></h2>
+            <h2 id="nowHeading">September <span class="accent-word">2026.</span></h2>
             <div class="now-card">
                 <div class="now-date">Currently</div>
                 <p>I head implementation at Sandler &mdash; onboarding and enabling our franchisees. My spare cycles go to applied AI &mdash; the unglamorous side of post-sale.</p>
@@ -548,14 +596,14 @@
 
         <section class="card reveal" id="about">
             <div class="eyebrow">About</div>
-            <h2>The human <span class="serif">version.</span></h2>
+            <h2>The human <span class="accent-word">version.</span></h2>
             <p>I&rsquo;m Ben Breaux, a post-sale solution architect in Denver. I started with a degree in education and spent 10+ years in customer success and implementation, learning why software gets adopted &mdash; or doesn&rsquo;t.</p>
             <p>Now I design what happens after the sale: the architecture, the data behind adoption, and AI with a clear job to do.</p>
         </section>
 
         <section class="card reveal" id="contact">
             <div class="eyebrow">Contact</div>
-            <h2>Let&rsquo;s <span class="serif">talk.</span></h2>
+            <h2>Let&rsquo;s <span class="accent-word">talk.</span></h2>
             <p class="contact-lede">Hiring for implementation, adoption, or applied AI roles? I&rsquo;d like to hear what you&rsquo;re building.</p>
             <form id="contactForm" novalidate>
                 <div class="field">
@@ -576,6 +624,7 @@
         </section>
 
         <footer class="footer">
+            <a class="footer-brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#201913"/><circle cx="32" cy="32" r="23" fill="#FAF7F2"/><path d="M32 9V14M32 50V55M9 32H14M50 32H55" stroke="#201913" stroke-width="3"/><path d="M48 16L27 27L32 32Z" fill="#C2703D"/><path d="M48 16L32 32L37 37Z" fill="#9A5A2E"/><path d="M16 48L27 27L32 32Z" fill="#44403C"/><path d="M16 48L32 32L37 37Z" fill="#201913"/><circle cx="32" cy="32" r="4" fill="#FAF7F2"/></svg><span>Ben Breaux</span></a>
             <p class="footer-text">&copy; 2026 Ben Breaux &nbsp;&middot;&nbsp; Updated September 2026 &nbsp;&middot;&nbsp; Denver, CO &nbsp;&middot;&nbsp; Counts visits and approximate location. No cookies.</p>
         </footer>
     </div>
@@ -599,7 +648,7 @@
             if (!el) return;
             var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
             var d = new Date();
-            el.innerHTML = months[d.getMonth()] + ' <span class="serif">' + d.getFullYear() + '.</span>';
+            el.innerHTML = months[d.getMonth()] + ' <span class="accent-word">' + d.getFullYear() + '.</span>';
         })();
 
         // Scroll reveal
@@ -632,6 +681,7 @@
         // Magnetic buttons (fine pointers only)
         (function() {
             if (!window.matchMedia('(pointer: fine)').matches) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             document.querySelectorAll('.magnetic').forEach(function(el) {
                 el.addEventListener('mousemove', function(e) {
                     var r = el.getBoundingClientRect();
@@ -686,9 +736,9 @@
         });
 
         /* — Typewriter: each word typed by a human hand, then reconsidered.
-           Loop: TYPE (human rhythm) → HOLD (caret blinks ~3x) → ERASE (fast
-           backspace) → GAP (blank line, caret blinks ~2x, typeface swaps while
-           invisible) → next word. The caret stays solid while "hands are on the
+           One pass: TYPE (human rhythm) → HOLD (caret blinks ~3x) → ERASE (fast
+           backspace) → GAP (blank line, caret blinks ~2x, voice swaps while
+           invisible) → next word; after the last word it settles on the full line. The caret stays solid while "hands are on the
            keys" and blinks while "thinking" — that contrast is what sells the human. — */
         (function(){
             var stage=document.getElementById('typeStage');
@@ -741,14 +791,20 @@
             }
             function gapBlink(){
                 caret.classList.add('blink');
-                /* Breathe between full runs: a longer blink on the empty line
-                   after Adoption before the loop starts over. */
-                var endOfLoop=(wi===WORDS.length-1);
+                /* Brand motion plays once: after Adoption, settle on the
+                   static line (Implementation -> Automation -> Adoption). */
+                if(wi===WORDS.length-1){
+                    setTimeout(function(){
+                        caret.classList.remove('blink');
+                        stage.classList.remove('live');
+                    }, 600);
+                    return;
+                }
                 setTimeout(function(){
-                    wi=(wi+1)%WORDS.length;
+                    wi=wi+1;
                     setFont(wi);
                     typeWord();
-                }, endOfLoop ? 2600 : 1100);
+                }, 1100);
             }
             function boot(){
                 if(stage.classList.contains('live')) return;
@@ -760,8 +816,7 @@
             if(document.fonts&&document.fonts.load){
                 Promise.all([
                     document.fonts.load('700 100px "Space Grotesk"'),
-                    document.fonts.load('700 100px "JetBrains Mono"'),
-                    document.fonts.load('italic 500 100px "Newsreader"'),
+                    document.fonts.load('600 100px "Inter"'),
                     document.fonts.ready
                 ]).then(function(){ setTimeout(boot,60); })
                  .catch(function(){ setTimeout(boot,60); });
