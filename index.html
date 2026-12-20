@@ -27,8 +27,8 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#201913" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
     <meta name="color-scheme" content="light dark">
     <!-- Brand mark: the compass (claude-personal/design/brands/ben-breaux). -->
     <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -39,35 +39,35 @@
     <style>
         /* ============ DESIGN TOKENS ============ */
         :root {
-            --paper: #FAF7F2;
-            --paper-warm: #F3EEE5;
-            --ink: #1B1917;
-            --ink-soft: #44403C;
-            --muted: #44403C;
-            --faint: #57534E;
-            --accent: #C2703D;
-            --accent-deep: #9A5A2E;
-            --accent-glow: #E8A87C;
+            --paper: #FAF9F5;
+            --paper-warm: #F0EEE6;
+            --ink: #141413;
+            --ink-soft: #5E5D59;
+            --muted: #5E5D59;
+            --faint: #73726C;
+            --accent: #D97757;
+            --accent-deep: #A8502F;
+            --accent-glow: #D97757;
             --card: #FFFFFF;
-            --line: #E7E0D4;
-            --dark: #201913;
-            --dark-card: #2A2119;
-            --dark-line: #3B2F23;
-            --dark-ink: #F5EFE6;
-            --dark-muted: #A89E90;
+            --line: #E8E6DC;
+            --dark: #141413;
+            --dark-card: #1F1E1B;
+            --dark-line: #35332E;
+            --dark-ink: #FAF9F5;
+            --dark-muted: #B0AEA5;
             --success: #2e7d32;
             --success-bg: #e8f5e9;
             --success-line: #a5d6a7;
             --error: #c62828;
             --error-bg: #ffebee;
             --error-line: #ef9a9a;
-            --loading: #57534E;
-            --btn: #1B1917;
+            --loading: #73726C;
+            --btn: #141413;
             --btn-fg: #FFFFFF;
             --btn-hover: #000000;
-            --accent-text: #9A5A2E;
-            --nav-bg: rgba(250,247,242,.85);
-            --cases-bg: linear-gradient(180deg, #2C231B 0%, var(--dark) 26%);
+            --accent-text: #A8502F;
+            --nav-bg: rgba(250,249,245,.85);
+            --cases-bg: linear-gradient(180deg, #2A2925 0%, var(--dark) 26%);
 
             --radius-pill: 999px;
             /* radius: tokens.css steps (16 / 10) plus pill */
@@ -81,9 +81,9 @@
             --duration-slow: 300ms;
             --ease-out: cubic-bezier(0.2, 0, 0, 1);
 
-            --shadow-sm: 0 1px 2px rgba(27,25,23,.05);
-            --shadow-md: 0 10px 34px rgba(27,25,23,.09);
-            --shadow-lg: 0 24px 70px rgba(32,25,19,.30);
+            --shadow-sm: 0 1px 2px rgba(20,20,19,.05);
+            --shadow-md: 0 10px 34px rgba(20,20,19,.09);
+            --shadow-lg: 0 24px 70px rgba(20,20,19,.30);
 
             --font-display: 'Space Grotesk', 'Inter', sans-serif;
             --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -93,25 +93,25 @@
         @media (prefers-color-scheme: dark) {
             :root {
                 color-scheme: dark;
-                --paper: #201913;
-                --paper-warm: #33281F;
-                --ink: #F5EFE6;
-                --ink-soft: #A89E90;
-                --muted: #A89E90;
-                --faint: #A89E90;
-                --accent: #E8A87C;
-                --accent-deep: #E8A87C;
-                --accent-text: #E8A87C;
-                --card: #2A2119;
-                --line: #3B2F23;
-                --btn: #F5EFE6;
-                --btn-fg: #201913;
+                --paper: #141413;
+                --paper-warm: #2A2925;
+                --ink: #FAF9F5;
+                --ink-soft: #B0AEA5;
+                --muted: #B0AEA5;
+                --faint: #B0AEA5;
+                --accent: #D97757;
+                --accent-deep: #D97757;
+                --accent-text: #D97757;
+                --card: #1F1E1B;
+                --line: #35332E;
+                --btn: #FAF9F5;
+                --btn-fg: #141413;
                 --btn-hover: #FFFFFF;
-                --loading: #A89E90;
+                --loading: #B0AEA5;
                 --success: #81c784; --success-bg: #1d2a1e; --success-line: #2e5a31;
                 --error: #ef9a9a; --error-bg: #2f1a1a; --error-line: #6d2e2e;
-                --nav-bg: rgba(32,25,19,.85);
-                --cases-bg: #16110D;
+                --nav-bg: rgba(20,20,19,.85);
+                --cases-bg: #0F0F0E;
                 --shadow-sm: 0 1px 2px rgba(0,0,0,.3);
                 --shadow-md: 0 10px 34px rgba(0,0,0,.4);
             }
@@ -135,7 +135,7 @@
         ::selection { background: var(--accent-text); color: var(--paper); }
 
         a:focus-visible, button:focus-visible {
-            outline: 2px solid var(--accent);
+            outline: 2px solid var(--accent-text);
             outline-offset: 3px;
             border-radius: 4px;
         }
@@ -181,9 +181,9 @@
         .aurora {
             position: absolute; inset: -70px -50px auto; height: 440px; z-index: -1;
             background:
-                radial-gradient(42% 55% at 30% 40%, rgba(194,112,61,.26), transparent 70%),
-                radial-gradient(38% 50% at 72% 30%, rgba(232,168,124,.20), transparent 70%),
-                radial-gradient(45% 60% at 55% 75%, rgba(154,90,46,.10), transparent 70%);
+                radial-gradient(42% 55% at 30% 40%, rgba(217,119,87,.26), transparent 70%),
+                radial-gradient(38% 50% at 72% 30%, rgba(217,119,87,.20), transparent 70%),
+                radial-gradient(45% 60% at 55% 75%, rgba(168,80,47,.10), transparent 70%);
             filter: blur(32px);
             animation: glowIn 1.2s var(--ease-out) both;
         }
@@ -192,7 +192,7 @@
         .profile-photo {
             display: block; width: 200px; height: 200px; border-radius: 50%; object-fit: cover;
             margin: 0 auto 28px; border: 4px solid var(--card);
-            box-shadow: 0 12px 32px rgba(194,112,61,.22), 0 0 0 1px var(--line);
+            box-shadow: 0 12px 32px rgba(217,119,87,.22), 0 0 0 1px var(--line);
         }
 
         h1 {
@@ -270,10 +270,10 @@
             background: var(--ink); color: var(--paper); font-weight: 700;
             width: 22px; height: 22px; border-radius: 6px; font-size: .85rem; line-height: 1;
         }
-        .btn-email { background: var(--btn); color: var(--btn-fg); box-shadow: 0 4px 14px rgba(27,25,23,.18); }
+        .btn-email { background: var(--btn); color: var(--btn-fg); box-shadow: 0 4px 14px rgba(20,20,19,.18); }
         #emailBtn { display: none; }
         #emailBtn.ready { display: inline-flex; }
-        .btn-email:hover { background: var(--btn-hover); box-shadow: 0 8px 24px rgba(27,25,23,.30); }
+        .btn-email:hover { background: var(--btn-hover); box-shadow: 0 8px 24px rgba(20,20,19,.30); }
         .btn-email .btn-icon { font-size: 1.1rem; line-height: 1; }
 
 
@@ -322,7 +322,7 @@
         }
         section.card.cases::before {
             content: ""; position: absolute; inset: 0; pointer-events: none;
-            background: radial-gradient(60% 45% at 85% 10%, rgba(194,112,61,.20), transparent 70%);
+            background: radial-gradient(60% 45% at 85% 10%, rgba(217,119,87,.20), transparent 70%);
         }
         section.card.cases h2 { color: #fff; position: relative; }
         section.card.cases .eyebrow { color: var(--accent-glow); position: relative; }
@@ -395,7 +395,7 @@
             pointer-events: none; transform-origin: left top;
             transition: top var(--duration-normal) var(--ease-out), font-size var(--duration-normal) var(--ease-out), color var(--duration-normal) var(--ease-out);
         }
-        .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); background: var(--card); box-shadow: 0 0 0 3px rgba(194,112,61,.12); }
+        .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); background: var(--card); box-shadow: 0 0 0 3px rgba(217,119,87,.12); }
         .field input:focus + label, .field input:not(:placeholder-shown) + label,
         .field textarea:focus + label, .field textarea:not(:placeholder-shown) + label {
             top: 7px; font-size: .72rem; font-weight: 600; letter-spacing: .06em;
@@ -475,7 +475,7 @@
     <div id="progress"></div>
     <div class="grain"></div>
     <nav class="mini-nav" aria-label="Sections">
-        <a href="#top" class="nav-mark" aria-label="Ben Breaux, back to top"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#201913"/><circle cx="32" cy="32" r="23" fill="#FAF7F2"/><path d="M32 9V14M32 50V55M9 32H14M50 32H55" stroke="#201913" stroke-width="3"/><path d="M48 16L27 27L32 32Z" fill="#C2703D"/><path d="M48 16L32 32L37 37Z" fill="#9A5A2E"/><path d="M16 48L27 27L32 32Z" fill="#44403C"/><path d="M16 48L32 32L37 37Z" fill="#201913"/><circle cx="32" cy="32" r="4" fill="#FAF7F2"/></svg></a>
+        <a href="#top" class="nav-mark" aria-label="Ben Breaux, back to top"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#141413"/><circle cx="32" cy="32" r="23" fill="#FAF9F5"/><path d="M32 9V14M32 50V55M9 32H14M50 32H55" stroke="#141413" stroke-width="3"/><path d="M48 16L27 27L32 32Z" fill="#D97757"/><path d="M48 16L32 32L37 37Z" fill="#A8502F"/><path d="M16 48L27 27L32 32Z" fill="#5E5D59"/><path d="M16 48L32 32L37 37Z" fill="#141413"/><circle cx="32" cy="32" r="4" fill="#FAF9F5"/></svg></a>
         <a href="#work">Work</a>
         <a href="#background">Background</a>
         <a href="#contact">Contact</a>
@@ -624,7 +624,7 @@
         </section>
 
         <footer class="footer">
-            <a class="footer-brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#201913"/><circle cx="32" cy="32" r="23" fill="#FAF7F2"/><path d="M32 9V14M32 50V55M9 32H14M50 32H55" stroke="#201913" stroke-width="3"/><path d="M48 16L27 27L32 32Z" fill="#C2703D"/><path d="M48 16L32 32L37 37Z" fill="#9A5A2E"/><path d="M16 48L27 27L32 32Z" fill="#44403C"/><path d="M16 48L32 32L37 37Z" fill="#201913"/><circle cx="32" cy="32" r="4" fill="#FAF7F2"/></svg><span>Ben Breaux</span></a>
+            <a class="footer-brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#141413"/><circle cx="32" cy="32" r="23" fill="#FAF9F5"/><path d="M32 9V14M32 50V55M9 32H14M50 32H55" stroke="#141413" stroke-width="3"/><path d="M48 16L27 27L32 32Z" fill="#D97757"/><path d="M48 16L32 32L37 37Z" fill="#A8502F"/><path d="M16 48L27 27L32 32Z" fill="#5E5D59"/><path d="M16 48L32 32L37 37Z" fill="#141413"/><circle cx="32" cy="32" r="4" fill="#FAF9F5"/></svg><span>Ben Breaux</span></a>
             <p class="footer-text">&copy; 2026 Ben Breaux &nbsp;&middot;&nbsp; Updated September 2026 &nbsp;&middot;&nbsp; Denver, CO &nbsp;&middot;&nbsp; Counts visits and approximate location. No cookies.</p>
         </footer>
     </div>
